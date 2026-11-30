@@ -39,11 +39,15 @@ Fourier: English.
   `HF_ENDPOINT` points it at a mirror; `QWEN3_ASR_<MODEL>_DIR`
   (`QWEN3_ASR_QWEN3_ASR_1_7B_DIR`, `..._0_6B_DIR`, `QWEN3_ASR_FOURIER_DIR`,
   `QWEN3_ASR_ALIGNER_DIR`) at a folder that already holds a model's files.
-- **Memory:** with the aligner, about 4.6 GB for Qwen3-ASR 1.7B or Fourier,
-  2.9 GB for 0.6B, whatever the length of the recording.
+- **Memory:** with the aligner, about 5 GB for Qwen3-ASR 1.7B or Fourier,
+  3.7 GB for 0.6B, for a 12-minute film; the decoded sound adds about 4 MB
+  a minute.
 - **Time:** on an Intel Core i7-13700T (8 performance cores), the 12-minute
-  film *Tears of Steel*, music and effects included, took 4 minutes 16
-  seconds with Qwen3-ASR 1.7B and word timing.
+  film *Tears of Steel*, music and effects included, with word timing: 4
+  minutes 18 seconds with Qwen3-ASR 1.7B, 2 minutes 21 seconds with 0.6B.
+  Against the film's own English subtitles, 84% of their words came out
+  with 1.7B, 82% with 0.6B (shouts and lines under the music are what is
+  missed).
 
 After the downloads nothing leaves the machine.
 

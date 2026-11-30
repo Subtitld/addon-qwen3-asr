@@ -104,7 +104,7 @@
     }
   ],
   "disk_required_mb": 4000,
-  "ram_required_mb": 5000,
+  "ram_required_mb": 5120,
   "config_schema": {
     "fields": [
       {

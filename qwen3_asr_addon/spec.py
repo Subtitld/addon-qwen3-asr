@@ -118,4 +118,4 @@ TOKENS_MIN = 32
 SPEECH_PAD_MS = 100
 
 # Memory, for the messages: the recognizer and the aligner loaded together.
-RAM_GB = {QWEN3_1_7B.key: 4.5, QWEN3_0_6B.key: 3.0, FOURIER.key: 5.5}
+RAM_GB = {QWEN3_1_7B.key: 5.0, QWEN3_0_6B.key: 3.7, FOURIER.key: 5.0}
