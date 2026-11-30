@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subtitld-addon-qwen3-asr"
+version = "26.11.1"
+description = "Subtitld add-on: subtitles from speech with Qwen3-ASR or Fourier, words timed by Qwen3 ForcedAligner"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Subtitld", email = "jbopen@gmail.com" }]
+requires-python = ">=3.10"
+
+# The models run in audio.cpp, built by tools/build_native.py into
+# build/assets/ and loaded with ctypes; the sound is read by the
+# host's ffmpeg; the download uses the standard library. Nothing else is needed.
+dependencies = []
+
+[project.optional-dependencies]
+build = ["pyinstaller>=6.10"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+qwen3-asr-addon = "qwen3_asr_addon.__main__:main"
+
+[tool.setuptools]
+packages = ["qwen3_asr_addon"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["weights: needs the models' weights and audio.cpp (built by tools/build_native.py)"]
