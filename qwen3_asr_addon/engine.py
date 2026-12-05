@@ -294,7 +294,8 @@ def keep_to_performance_cores() -> list[int]:
 # ---------------------------------------------------------------------------
 # audio.cpp's C API (include/audiocpp.h)
 # ---------------------------------------------------------------------------
-LIBRARY = {'linux': 'libaudiocpp.so.0', 'darwin': 'libaudiocpp.0.dylib', 'win32': 'audiocpp.dll'}
+LIBRARY = {'linux': 'libaudiocpp.so.0', 'darwin': 'libaudiocpp.0.dylib', 'win32': 'audiocpp.dll',
+           'haiku': 'libaudiocpp.so.0'}
 ABI_MAJOR = 0
 
 OK = 0

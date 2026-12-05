@@ -1,7 +1,7 @@
 {
   "manifest_version": 1,
   "id": "qwen3-asr",
-  "version": "26.11.1",
+  "version": "26.12.1",
   "display_name": "Qwen3-ASR & Fourier (offline, 30 languages)",
   "summary": "Subtitles from speech, offline on your computer: Qwen3-ASR writes what is said in 30 languages, and Qwen3 ForcedAligner times each word in 11 of them (English, Chinese, Cantonese, French, German, Italian, Japanese, Korean, Portuguese, Russian and Spanish). For English you can choose Oruk's Fourier instead, a Qwen3-ASR fine-tune for noncommercial use. It also times the words of subtitles you already have. Each model downloads the first time it is needed: Qwen3-ASR 1.7B is 2.5 GB, 0.6B 1.2 GB, Fourier 4.1 GB, the aligner 1.1 GB.",
   "author": "Subtitld",
@@ -13,7 +13,11 @@
   "platforms": [
     "linux",
     "macos",
-    "windows"
+    "windows",
+    "haiku"
+  ],
+  "haiku_packages": [
+    "python3.14"
   ],
   "tasks": [
     "asr.transcribe",
