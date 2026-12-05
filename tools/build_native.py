@@ -34,10 +34,11 @@ Linux builds run in the AlmaLinux 8 container (tools/build_native_linux.sh),
 so the libraries load on glibc 2.28. macOS builds are for Apple Silicon and
 macOS 13.3 or newer, like the other add-ons. Windows builds need Visual
 Studio's C++ tools, and link Microsoft's C runtime statically, so no
-runtime DLL has to be on the user's machine. Haiku builds would run on Haiku,
-against the system's libroot and libstdc++, as the other audio.cpp add-ons'
-do; this add-on is not built there yet (its patches, in the HTDemucs add-on's
-tools/patches/haiku/, are for audio.cpp 0.9.5).
+runtime DLL has to be on the user's machine. Haiku builds run on Haiku,
+against the system's libroot and libstdc++ (on every install), with the same
+libraries as on Linux; tools/patches/haiku/ holds what audio.cpp needs there
+(the other audio.cpp add-ons' patches for 0.9.5, the thread-pool one moved
+for 0.9.7).
 
     python tools/build_native.py [--jobs N]
 """
@@ -411,6 +412,8 @@ def main():
     args = parser.parse_args()
 
     PATCHES.extend(platform_patches(host))
+    if host == 'haiku' and not platform_patches(host):
+        sys.exit('FATAL: no tools/patches/haiku/*.patch: audio.cpp does not run right on Haiku without them')
     checkout()
     built = build(host, args.jobs)
     {'linux': collect_linux, 'haiku': collect_linux, 'macos': collect_macos, 'windows': collect_windows}[host](built)

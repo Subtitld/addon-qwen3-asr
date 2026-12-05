@@ -16,6 +16,7 @@ CPU, with no PyTorch:
 It serves two tasks: `asr.transcribe` (a recording to subtitles) and
 `asr.align` (the words of subtitles already written, timed against the
 sound: "Align to the audio" in Subtitld's timing menu, from Subtitld 26.12).
+Linux, macOS (Apple Silicon), Windows and Haiku.
 
 ## Languages
 
@@ -83,7 +84,10 @@ with only Qwen3-ASR, the aligner and Silero VAD compiled in. ggml picks the
 build for the processor it runs on, from SSE4.2 to AVX-512. Qwen3-ASR and
 the aligner run as audio.cpp's project converted them to GGUF, in 8 bits
 (Q8_0); Fourier from Oruk's own checkpoint, its text decoder kept in 8 bits
-in memory. The add-on itself needs nothing but Python's standard library.
+in memory. On Haiku `tools/patches/haiku/` is applied first (the model files
+mapped rather than read whole, memory reserved only as it is used, one thread
+pool per CPU backend). The add-on itself needs nothing but Python's standard
+library.
 
 ## Building
 
@@ -93,6 +97,14 @@ newer (needs Docker):
 ```bash
 tools/build_linux.sh                      # audio.cpp, tests, the bundle, the archive
 tools/test_archive.sh almalinux:8         # the archive, installed as Subtitld does, on AlmaLinux 8
+```
+
+Haiku, on Haiku, with HaikuPorts' Python 3.14 (no PyInstaller there: a shell
+launcher runs the package):
+
+```bash
+python3.14 tools/build_native.py
+python3.14 tools/build_haiku.py --out dist
 ```
 
 From source:
@@ -106,8 +118,9 @@ dist/qwen3-asr-addon/qwen3-asr-addon --self-test
 ```
 
 The tests need ffmpeg on `PATH`. The release workflow builds, proves and
-publishes every platform on a tag `v<version>` matching `manifest.json`; a
-manual run can build only some platforms (`targets`).
+publishes Linux, macOS and Windows on a tag `v<version>` matching
+`manifest.json`; a manual run can build only some platforms (`targets`). The
+Haiku archive is built on Haiku and attached to the release.
 `tools/assemble_licences.py` fails the build when a native file in the bundle
 has no notice.
 

@@ -72,3 +72,9 @@ def test_the_spec_is_consistent():
 
 def test_cpu_lists_parse():
     assert engine._cpu_list('0-3,8,10-11\n') == [0, 1, 2, 3, 8, 10, 11]
+
+
+def test_haiku_has_its_package_and_patches():
+    assert 'haiku' in MANIFEST['platforms'] and MANIFEST['haiku_packages'] == ['python3.14']
+    patches = sorted(p.name for p in (REPO / 'tools' / 'patches' / 'haiku').glob('*.patch'))
+    assert [name[:4] for name in patches] == ['0001', '0002', '0003', '0004']
